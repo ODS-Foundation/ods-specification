@@ -60,7 +60,7 @@ is no magic — just domain-separated Merkle leaves and inclusion proofs applied
 events that actually carry accountability.
 
 The full standard, schema, validator, and conformance suite:
-**github.com/ODS-Foundation/ods-specification**
+[github.com/ODS-Foundation/ods-specification](https://github.com/ODS-Foundation/ods-specification)
 
 ## Where it fits
 
