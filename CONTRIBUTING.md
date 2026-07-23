@@ -1,6 +1,6 @@
 # Contributing to ODS
 
-Thank you for your interest in contributing to the **Operational Decision Standard (ODS)**. We welcome contributions from organizations, researchers, developers, and standards experts.
+Thank you for your interest in contributing to the **Open Decision Standard (ODS)**. We welcome contributions from organizations, researchers, developers, and standards experts.
 
 ---
 

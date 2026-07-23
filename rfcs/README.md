@@ -1,6 +1,6 @@
 # ODS RFC Process
 
-This directory contains active and accepted Requests for Comments (RFCs) for the Operational Decision Standard.
+This directory contains active and accepted Requests for Comments (RFCs) for the Open Decision Standard.
 
 The RFC process is how substantive changes to ODS are proposed, reviewed, and accepted into the specification.
 

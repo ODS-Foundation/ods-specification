@@ -4,7 +4,7 @@
 - **Audience**: Implementers, profile authors, auditors, potential contributors
 - **Last updated**: 2026-05-26
 
-This document describes the architecture of the Operational Decision Standard: how it is structured, what dependency rules govern its layers, what invariants hold across all versions, and what the architecture treats as failure. It is descriptive, not normative — the normative content lives in `SPECIFICATION.md`, `CONFORMANCE.md`, and `PROFILES.md`. This document explains the reasoning behind that structure.
+This document describes the architecture of the Open Decision Standard: how it is structured, what dependency rules govern its layers, what invariants hold across all versions, and what the architecture treats as failure. It is descriptive, not normative — the normative content lives in `SPECIFICATION.md`, `CONFORMANCE.md`, and `PROFILES.md`. This document explains the reasoning behind that structure.
 
 A system is defined as much by what it cannot do as by what it can. This document emphasizes the constraints — the invariants and the prohibited dependency directions — because those are what make ODS auditable and durable.
 

@@ -1,6 +1,6 @@
 # ODS Compatibility Policy
 
-This document describes the backward compatibility commitments of the Operational Decision Standard.
+This document describes the backward compatibility commitments of the Open Decision Standard.
 
 Compatibility is the foundation of trust in any infrastructure standard. Organizations that adopt ODS need to know that records they produce today will remain readable, valid, and verifiable in the future.
 

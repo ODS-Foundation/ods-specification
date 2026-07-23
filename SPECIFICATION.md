@@ -1,4 +1,4 @@
-# Operational Decision Standard (ODS) v2.1
+# Open Decision Standard (ODS) v2.1
 
 **Status:** PUBLISHED
 **Version:** 2.1.0
@@ -10,7 +10,7 @@
 
 ## Abstract
 
-The Operational Decision Standard (ODS) defines a unified schema and methodology for institutional decision memory systems. ODS establishes requirements for logging, verifying, and governing organizational decisions in a manner that ensures immutability, auditability, and temporal integrity.
+The Open Decision Standard (ODS) defines a unified schema and methodology for institutional decision memory systems. ODS establishes requirements for logging, verifying, and governing organizational decisions in a manner that ensures immutability, auditability, and temporal integrity.
 
 ODS v2.0 introduces a two-layer architecture: a minimal, domain-agnostic **core protocol** that is universal across all decision-logging contexts, and independently-versioned **domain profiles** that extend the core with domain-specific fields. The core defines the invariants; profiles define the vocabulary.
 

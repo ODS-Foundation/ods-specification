@@ -1,6 +1,6 @@
 # ODS Governance
 
-The Operational Decision Standard is governed as an open specification with a clear, lightweight, transparent process.
+The Open Decision Standard is governed as an open specification with a clear, lightweight, transparent process.
 
 This document describes how decisions about ODS itself are made.
 

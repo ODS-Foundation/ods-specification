@@ -6,7 +6,7 @@
 
 ## Executive Summary
 
-The Operational Decision Standard (ODS) is not just a technical specification — it is a category-defining infrastructure layer for the future of institutional intelligence.
+The Open Decision Standard (ODS) is not just a technical specification — it is a category-defining infrastructure layer for the future of institutional intelligence.
 
 This document explains:
 1. **Why** ODS was created
