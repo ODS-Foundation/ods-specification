@@ -29,6 +29,7 @@ living inside the hashed leaf.
 
 import hashlib
 import json
+import uuid
 from datetime import datetime, timezone
 
 
@@ -135,18 +136,31 @@ class Ledger:
         leaves = [canonical(r) for r in self.records]
         root = merkle_root(leaves).hex()
         last_seq = self.records[-1]["sequence_number"] if self.records else 0
-        return {
+        # Record shape per SPECIFICATION.md §7.7.5. A CHECKPOINT is an ordinary
+        # stored record: the store assigns it the next sequence_number, and it is
+        # NOT a leaf of the tree it describes (only of later trees).
+        return self.submit({
             "_schema_version": "2.1.0",
             "record_type": "CHECKPOINT",
+            "record_id": str(uuid.uuid4()),
             "timestamp_utc": _now(),
-            "tree_size": len(self.records),
-            "merkle_root": root,
-            "sequence_range": [1, last_seq],
-        }
+            "identity": {
+                "model_version": "v1.0.0",
+                "policy_hash": sha256_hex(b"demo-checkpoint-emission-policy"),
+            },
+            "checkpoint": {
+                "tree_size": len(self.records),
+                "tree_root": root,
+                "covers_through_sequence_number": last_seq,
+                "ordering": "sequence_number ASC",
+            },
+        })
 
     def proof_for(self, index: int, checkpoint: dict):
         # index is the 0-based leaf position (record with sequence_number index+1).
-        leaves = [canonical(r) for r in self.records]
+        # Only the records the checkpoint covers are leaves of its tree.
+        size = checkpoint["checkpoint"]["tree_size"]
+        leaves = [canonical(r) for r in self.records[:size]]
         return inclusion_proof(leaves, index)
 
 
@@ -244,13 +258,14 @@ def demo():
     # 3) Anchor everything in a Merkle checkpoint.
     cp = led.merkle_checkpoint()
     print("\n[3] CHECKPOINT — Merkle root over all records (the anchor a regulator keeps)")
-    print(f"    tree_size   : {cp['tree_size']}")
-    print(f"    merkle_root : {cp['merkle_root']}")
+    print(f"    tree_size   : {cp['checkpoint']['tree_size']}")
+    print(f"    tree_root   : {cp['checkpoint']['tree_root']}")
 
     # 4) Inclusion proof — a third party verifies WITHOUT trusting us.
     proof = led.proof_for(0, cp)
     leaf = canonical(led.records[0])
-    ok = verify_inclusion(leaf, 0, cp["tree_size"], proof, cp["merkle_root"])
+    ok = verify_inclusion(leaf, 0, cp["checkpoint"]["tree_size"], proof,
+                          cp["checkpoint"]["tree_root"])
     print("\n[4] INCLUSION PROOF for the decision record")
     print(f"    audit_path  : {len(proof)} node(s)")
     print(f"    verifies against the checkpoint root: {ok}  <- provable, not asserted")
@@ -264,7 +279,8 @@ def demo():
     # record IS the leaf pre-image. Recompute the leaf over the edited bytes
     # and re-run the SAME inclusion proof against the regulator-held root.
     tampered_leaf = canonical(led.records[0])
-    ok_t = verify_inclusion(tampered_leaf, 0, cp["tree_size"], proof, cp["merkle_root"])
+    ok_t = verify_inclusion(tampered_leaf, 0, cp["checkpoint"]["tree_size"], proof,
+                            cp["checkpoint"]["tree_root"])
     print(f"    leaf recomputed over the edited stored record")
     print(f"    integrity check       : {'PASS' if ok_t else 'FAIL — edit changed the leaf; proof no longer matches the root'}")
     print(f"    inclusion proof now   : {'verifies' if ok_t else 'FAILS against the regulator-held root'}")
